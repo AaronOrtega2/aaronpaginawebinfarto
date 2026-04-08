@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>El Infarto — Lo que Todos Deberían Saber</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #C0392B;
+      --red-light: #E74C3C;
+      --red-dark: #922B21;
+      --cream: #FAF6F0;
+      --warm-white: #FFF8F2;
+      --dark: #1A1008;
+      --brown: #5C3317;
+      --gray: #7A6A5A;
+      --accent: #F39C12;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--red-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(192,57,43,0.0) 0%, rgba(80,10,5,0.7) 100%);
+    }
+
+    .heartbeat-bg {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 140px;
+      opacity: 0.12;
+    }
+
+    .hero-badge {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,220,200,0.7);
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 9vw, 7rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 0.95;
+      text-align: center;
+      position: relative;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .hero-title span {
+      color: #FFB3A7;
+      display: block;
+    }
+
+    .hero-subtitle {
+      margin-top: 1.5rem;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 300;
+      color: rgba(255,220,200,0.85);
+      text-align: center;
+      max-width: 560px;
+      position: relative;
+      animation: fadeUp 1s ease 0.2s both;
+      line-height: 1.6;
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      animation: fadeUp 1s ease 0.4s both;
+    }
+
+    .btn {
+      padding: 0.85rem 2rem;
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: none;
+    }
+    .btn-primary {
+      background: #fff;
+      color: var(--red-dark);
+    }
+    .btn-primary:hover { background: #FFB3A7; }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.5);
+    }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(255,200,180,0.6);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      animation: bounce 2s ease infinite;
+    }
+    .scroll-hint svg { width: 20px; opacity: 0.6; }
+
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 1.5rem; }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .lead {
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: var(--gray);
+      max-width: 720px;
+    }
+
+    /* ── QUÉ ES ── */
+    .que-es { background: var(--warm-white); }
+
+    .heart-diagram {
+      margin: 3rem auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    .info-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .info-card {
+      background: #fff;
+      border-left: 4px solid var(--red);
+      padding: 1.5rem;
+      border-radius: 0 4px 4px 0;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(192,57,43,0.12);
+    }
+
+    .info-card .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--red);
+      line-height: 1;
+    }
+    .info-card .label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--gray);
+      margin-top: 0.3rem;
+      line-height: 1.4;
+    }
+
+    /* ── SÍNTOMAS ── */
+    .sintomas { background: var(--dark); color: #fff; }
+    .sintomas .section-title { color: #fff; }
+    .sintomas .lead { color: rgba(255,255,255,0.65); }
+
+    .symptom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .symptom-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 1.5rem;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+    .symptom-item:hover { background: rgba(192,57,43,0.2); }
+
+    .symptom-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .symptom-item h3 {
+      font-weight: 500;
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      color: #FFB3A7;
+    }
+    .symptom-item p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+    }
+
+    /* ── ALERTA ROJA ── */
+    .alerta {
+      background: var(--red);
+      color: #fff;
+      text-align: center;
+      padding: 4rem 1.5rem;
+    }
+
+    .alerta .section-label { color: rgba(255,200,180,0.8); }
+    .alerta .section-title { color: #fff; margin-bottom: 1rem; }
+    .alerta .lead { color: rgba(255,255,255,0.85); margin: 0 auto; }
+
+    .emergency-box {
+      margin: 2.5rem auto;
+      max-width: 480px;
+      background: rgba(0,0,0,0.25);
+      border: 2px solid rgba(255,255,255,0.3);
+      padding: 2rem 2.5rem;
+      border-radius: 4px;
+    }
+    .emergency-box .big-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      font-weight: 900;
+      line-height: 1;
+      color: #fff;
+    }
+    .emergency-box p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 0.5rem;
+    }
+
+    /* ── FACTORES DE RIESGO ── */
+    .riesgo { background: var(--cream); }
+
+    .riesgo-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .riesgo-cols { grid-template-columns: 1fr; }
+    }
+
+    .riesgo-col h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid;
+    }
+    .riesgo-col.modif h3 { color: var(--red); border-color: var(--red); }
+    .riesgo-col.no-modif h3 { color: var(--gray); border-color: var(--gray); }
+
+    .riesgo-list {
+      list-style: none;
+    }
+    .riesgo-list li {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      font-size: 0.95rem;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .riesgo-list li span.dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .modif .dot { background: var(--red); }
+    .no-modif .dot { background: var(--gray); }
+
+    /* ── QUÉ HACER ── */
+    .que-hacer { background: #fff; }
+
+    .steps {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .step {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      position: relative;
+    }
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 22px;
+      top: 48px;
+      width: 2px;
+      height: calc(100% + 0px);
+      background: linear-gradient(to bottom, var(--red), var(--red-light));
+    }
+
+    .step-num {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    .step-content {
+      padding-bottom: 2.5rem;
+    }
+
+    .step-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .step-content p {
+      font-size: 0.95rem;
+      color: var(--gray);
+      line-height: 1.7;
+      max-width: 580px;
+    }
+
+    /* ── PREVENCIÓN ── */
+    .prevencion {
+      background: linear-gradient(135deg, #FFF8F2 0%, #FAF0E8 100%);
+    }
+
+    .prev-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .prev-card {
+      background: #fff;
+      padding: 1.75rem 1.5rem;
+      border-radius: 4px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border-top: 3px solid var(--red);
+    }
+    .prev-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(192,57,43,0.1);
+    }
+
+    .prev-card .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .prev-card h3 {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .prev-card p {
+      font-size: 0.82rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* ── MITOS ── */
+    .mitos { background: var(--dark); color: #fff; }
+    .mitos .section-title { color: #fff; }
+    .mitos .lead { color: rgba(255,255,255,0.6); }
+
+    .mito-item {
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 1.5rem 0;
+    }
+    .mito-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .mito-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      padding: 0.3rem 0.6rem;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .tag-mito { background: rgba(192,57,43,0.35); color: #FFB3A7; }
+    .tag-real { background: rgba(46,204,113,0.25); color: #7DEFA8; }
+
+    .mito-header h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.9);
+      flex: 1;
+    }
+    .mito-body {
+      margin-top: 0.75rem;
+      padding-left: 3.5rem;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+      display: none;
+    }
+    .mito-body.open { display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #100804;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      font-size: 0.82rem;
+      line-height: 1.8;
+    }
+    footer strong { color: rgba(255,255,255,0.7); }
+
+    /* ── HEARTBEAT SVG ── */
+    .hb-line {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: draw 3s ease forwards 0.5s;
+    }
+    @keyframes draw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(20,4,2,0.85);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: #FFB3A7; }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #FFB3A7; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Cardio<span>Info</span></div>
+  <ul class="nav-links">
+    <li><a href="#que-es">¿Qué es?</a></li>
+    <li><a href="#sintomas">Síntomas</a></li>
+    <li><a href="#riesgo">Factores de riesgo</a></li>
+    <li><a href="#que-hacer">¿Qué hacer?</a></li>
+    <li><a href="#prevencion">Prevención</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Información para todos</div>
+  <h1 class="hero-title">El Infarto<span>Lo que todos<br>deben saber</span></h1>
+  <p class="hero-subtitle">Entender el infarto puede salvar una vida — la tuya o la de alguien que amas. Aquí encontrarás todo de forma clara y sencilla.</p>
+  <div class="hero-cta">
+    <a href="#sintomas" class="btn btn-primary">Ver síntomas de alerta</a>
+    <a href="#que-hacer" class="btn btn-outline">¿Qué hacer en emergencia?</a>
+  </div>
+  <svg class="heartbeat-bg" viewBox="0 0 1200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path class="hb-line" d="M0 70 L200 70 L240 20 L280 120 L320 40 L360 100 L400 70 L1200 70"
+      stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    DESPLÁZATE
+  </div>
+</section>
+
+<!-- QUÉ ES -->
+<section class="que-es" id="que-es">
+  <div class="container">
+    <div class="section-label">Generalidades</div>
+    <h2 class="section-title">¿Qué es exactamente un infarto?</h2>
+    <p class="lead">El infarto al miocardio ocurre cuando una arteria que lleva sangre al corazón se obstruye. Sin sangre, el músculo cardíaco comienza a dañarse en minutos. Por eso cada segundo cuenta.</p>
+
+    <!-- Simple heart diagram -->
+    <div class="heart-diagram">
+      <svg width="260" height="240" viewBox="0 0 260 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Heart shape -->
+        <path d="M130 210 C60 160 10 120 10 75 C10 40 40 15 75 15 C98 15 118 28 130 45 C142 28 162 15 185 15 C220 15 250 40 250 75 C250 120 200 160 130 210Z"
+          fill="#C0392B" opacity="0.15" stroke="#C0392B" stroke-width="2"/>
+        <!-- Artery blocked -->
+        <path d="M130 45 L130 130" stroke="#922B21" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="130" cy="130" r="14" fill="#922B21" opacity="0.85"/>
+        <text x="130" y="135" text-anchor="middle" font-family="DM Sans" font-size="10" fill="white" font-weight="600">BLOQUEO</text>
+        <!-- Labels -->
+        <text x="130" y="195" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" fill="#C0392B" font-weight="700">Músculo cardíaco</text>
+        <line x1="85" y1="62" x2="50" y2="40" stroke="#922B21" stroke-width="1.5" stroke-dasharray="4 2"/>
+        <text x="45" y="34" text-anchor="middle" font-family="DM Sans" font-size="9" fill="#7A6A5A">Arteria</text>
+        <line x1="175" y1="62" x2="210" y2="40" stroke="#922B21" stroke-width="1.5" stroke-dasharray="4 2"/>
+        <text x="215" y="34" text-anchor="middle" font-family="DM Sans" font-size="9" fill="#7A6A5A">Arteria</text>
+      </svg>
+    </div>
+
+    <div class="info-strip">
+      <div class="info-card">
+        <div class="num">1ª</div>
+        <div class="label">Causa de muerte en el mundo, en hombres y mujeres</div>
+      </div>
+      <div class="info-card">
+        <div class="num">2 min</div>
+        <div class="label">Tiempo en que el corazón empieza a sufrir daño sin sangre</div>
+      </div>
+      <div class="info-card">
+        <div class="num">80%</div>
+        <div class="label">De los infartos son prevenibles con cambios de estilo de vida</div>
+      </div>
+      <div class="info-card">
+        <div class="num">50%</div>
+        <div class="label">De las muertes ocurren en la primera hora — antes de llegar al hospital</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SÍNTOMAS -->
+<section class="sintomas" id="sintomas">
+  <div class="container">
+    <div class="section-label" style="color:#FFB3A7;">Señales de alerta</div>
+    <h2 class="section-title">¿Cómo se siente un infarto?</h2>
+    <p class="lead">No todos los infartos duelen igual. Conocer las señales puede marcar la diferencia entre la vida y la muerte.</p>
+
+    <div class="symptom-grid">
+      <div class="symptom-item">
+        <div class="symptom-icon">💢</div>
+        <div>
+          <h3>Dolor o presión en el pecho</h3>
+          <p>Sensación de aplastamiento, opresión o ardor que puede durar más de 15 minutos. Es el síntoma más común.</p>
+        </div>
+      </div>
+      <div class="symptom-item">
+        <div class="symptom-icon">🫱</div>
+        <div>
+          <h3>Dolor que se irradia</h3>
+          <p>El malestar puede extenderse al brazo izquierdo, cuello, mandíbula, hombros o espalda.</p>
+        </div>
+      </div>
+      <div class="symptom-item">
+        <div class="symptom-icon">😮‍💨</div>
+        <div>
+          <h3>Falta de aire</h3>
+          <p>Dificultad para respirar, incluso en reposo. Puede aparecer sola, sin dolor en el pecho.</p>
+        </div>
+      </div>
+      <div class="symptom-item">
+        <div class="symptom-icon">🥶</div>
+        <div>
+          <h3>Sudoración fría</h3>
+          <p>Sudor frío repentino sin razón aparente, a menudo acompañado de palidez o piel grisácea.</p>
+        </div>
+      </div>
+      <div class="symptom-item">
+        <div class="symptom-icon">🤢</div>
+        <div>
+          <h3>Náuseas o vómito</h3>
+          <p>Especialmente frecuente en mujeres, puede confundirse con problemas gástricos o indigestión.</p>
+        </div>
+      </div>
+      <div class="symptom-item">
+        <div class="symptom-icon">😵</div>
+        <div>
+          <h3>Mareo o desmayo</h3>
+          <p>Sensación de que todo da vueltas, debilidad intensa o pérdida momentánea de la conciencia.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem; background:rgba(192,57,43,0.2); border:1px solid rgba(192,57,43,0.4); padding:1.5rem; border-radius:4px;">
+      <p style="color:#FFB3A7; font-size:0.9rem; line-height:1.7;">
+        ⚠️ <strong>Importante:</strong> En las mujeres los síntomas suelen ser más sutiles — cansancio inusual, náuseas, molestia en la espalda o mandíbula. Muchas mujeres no sienten el típico "dolor de pecho". No ignores ningún síntoma inusual.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ALERTA -->
+<section class="alerta" id="emergencia">
+  <div class="container">
+    <div class="section-label">Emergencia</div>
+    <h2 class="section-title">Si sospechas un infarto,<br>actúa de inmediato</h2>
+    <p class="lead">No esperes a ver si el dolor pasa. No manejes solo al hospital. No busques en internet. Llama ahora.</p>
+    <div class="emergency-box">
+      <div class="big-num">911</div>
+      <p>Marca inmediatamente y describe los síntomas. Los servicios de emergencia pueden iniciar el tratamiento desde el camino.</p>
+    </div>
+    <a href="#que-hacer" class="btn btn-outline" style="font-size:1rem; padding:1rem 2.5rem;">Ver qué hacer paso a paso →</a>
+  </div>
+</section>
+
+<!-- FACTORES DE RIESGO -->
+<section class="riesgo" id="riesgo">
+  <div class="container">
+    <div class="section-label">Prevención</div>
+    <h2 class="section-title">Factores de riesgo</h2>
+    <p class="lead">Algunos factores no podemos controlarlos — pero la mayoría sí. Conocerlos es el primer paso para actuar.</p>
+
+    <div class="riesgo-cols">
+      <div class="riesgo-col modif">
+        <h3>✅ Puedo controlarlos</h3>
+        <ul class="riesgo-list">
+          <li><span class="dot"></span>Presión arterial alta (hipertensión)</li>
+          <li><span class="dot"></span>Colesterol elevado</li>
+          <li><span class="dot"></span>Diabetes mal controlada</li>
+          <li><span class="dot"></span>Tabaquismo</li>
+          <li><span class="dot"></span>Obesidad o sobrepeso</li>
+          <li><span class="dot"></span>Sedentarismo (falta de ejercicio)</li>
+          <li><span class="dot"></span>Estrés crónico</li>
+          <li><span class="dot"></span>Alimentación poco saludable</li>
+          <li><span class="dot"></span>Consumo excesivo de alcohol</li>
+        </ul>
+      </div>
+      <div class="riesgo-col no-modif">
+        <h3>⚠️ No puedo cambiarlos</h3>
+        <ul class="riesgo-list">
+          <li><span class="dot"></span>Edad (mayor riesgo después de los 45-55 años)</li>
+          <li><span class="dot"></span>Sexo (hombres tienen más riesgo antes de los 55)</li>
+          <li><span class="dot"></span>Antecedentes familiares de enfermedades del corazón</li>
+          <li><span class="dot"></span>Haber tenido un infarto previo</li>
+          <li><span class="dot"></span>Menopausia temprana</li>
+        </ul>
+        <p style="font-size:0.82rem; color:var(--gray); margin-top:1rem; line-height:1.6;">Aunque no puedes cambiar estos factores, conocerlos te ayuda a vigilarte más y a controlar los que sí dependen de ti.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ HACER -->
+<section class="que-hacer" id="que-hacer">
+  <div class="container">
+    <div class="section-label">Protocolo de emergencia</div>
+    <h2 class="section-title">¿Qué hacer si crees que alguien tiene un infarto?</h2>
+    <p class="lead">Cada minuto sin tratamiento destruye más músculo cardíaco. Sigue estos pasos con calma pero sin demora.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Llama al 911 de inmediato</h3>
+          <p>Marca el número de emergencias y describe claramente los síntomas. No esperes a confirmar si "es un infarto de verdad". Los paramédicos pueden iniciar el tratamiento antes de llegar al hospital.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Ayuda a la persona a sentarse o recostarse cómodamente</h3>
+          <p>Haz que descanse en una posición que le facilite respirar — generalmente sentada con las rodillas dobladas. Afloja ropa ajustada en el cuello o el pecho.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>No le des nada de comer o beber</h3>
+          <p>Excepto si el médico en la llamada de emergencias lo indica específicamente. No le des ningún medicamento por cuenta propia.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Mantente con la persona y tranquilízala</h3>
+          <p>No la dejes sola. El estrés y el miedo empeoran la situación. Habla con voz calmada, dile que ya viene ayuda.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>Si pierde el conocimiento: RCP</h3>
+          <p>Si la persona deja de respirar y pierde el pulso, inicia compresiones torácicas (RCP). Presiona fuerte y rápido en el centro del pecho a ritmo constante — 100–120 compresiones por minuto. Sigue hasta que llegue la ayuda.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREVENCIÓN -->
+<section class="prevencion" id="prevencion">
+  <div class="container">
+    <div class="section-label">Cuida tu corazón</div>
+    <h2 class="section-title">Cómo prevenir un infarto</h2>
+    <p class="lead">Pequeños cambios sostenidos en el tiempo tienen un impacto enorme. Nunca es demasiado tarde para empezar.</p>
+
+    <div class="prev-grid">
+      <div class="prev-card">
+        <div class="icon">🥗</div>
+        <h3>Alimentación saludable</h3>
+        <p>Más verduras, frutas, legumbres y granos enteros. Menos sal, azúcar, frituras y embutidos.</p>
+      </div>
+      <div class="prev-card">
+        <div class="icon">🚶</div>
+        <h3>Actividad física regular</h3>
+        <p>Al menos 30 minutos de caminata u otra actividad moderada, 5 días a la semana.</p>
+      </div>
+      <div class="prev-card">
+        <div class="icon">🚭</div>
+        <h3>No fumar</h3>
+        <p>Dejar de fumar es el cambio más importante que puedes hacer por tu corazón, sin importar cuánto tiempo llevas fumando.</p>
+      </div>
+      <div class="prev-card">
+        <div class="icon">⚖️</div>
+        <h3>Peso saludable</h3>
+        <p>Mantener un peso adecuado reduce la carga sobre el corazón y disminuye múltiples factores de riesgo.</p>
+      </div>
+      <div class="prev-card">
+        <div class="icon">🩺</div>
+        <h3>Revisiones médicas</h3>
+        <p>Mide tu presión, colesterol y azúcar regularmente. Muchas enfermedades silenciosas se detectan solo con análisis.</p>
+      </div>
+      <div class="prev-card">
+        <div class="icon">😴</div>
+        <h3>Sueño y manejo del estrés</h3>
+        <p>Dormir 7–8 horas y practicar técnicas de relajación protege el sistema cardiovascular.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MITOS -->
+<section class="mitos">
+  <div class="container">
+    <div class="section-label" style="color:#FFB3A7;">Verdad vs Mito</div>
+    <h2 class="section-title">Mitos comunes sobre el infarto</h2>
+    <p class="lead">Hay mucha información incorrecta que puede ser peligrosa. Aclaremos los mitos más frecuentes.</p>
+
+    <div style="margin-top:2.5rem;">
+      <div class="mito-item">
+        <div class="mito-header" onclick="toggleMito(this)">
+          <span class="mito-tag tag-mito">MITO</span>
+          <h3>El infarto solo le da a personas mayores</h3>
+          <span style="color:rgba(255,255,255,0.4); font-size:1.2rem;">+</span>
+        </div>
+        <div class="mito-body">
+          Aunque el riesgo aumenta con la edad, el infarto puede ocurrir a cualquier edad. Cada vez es más frecuente en adultos jóvenes de 30–40 años, especialmente con factores de riesgo como tabaquismo, obesidad, estrés o sedentarismo.
+        </div>
+      </div>
+      <div class="mito-item">
+        <div class="mito-header" onclick="toggleMito(this)">
+          <span class="mito-tag tag-mito">MITO</span>
+          <h3>Solo los hombres tienen infartos</h3>
+          <span style="color:rgba(255,255,255,0.4); font-size:1.2rem;">+</span>
+        </div>
+        <div class="mito-body">
+          Las enfermedades del corazón son la primera causa de muerte también en las mujeres. De hecho, las mujeres tienden a ser diagnosticadas más tarde porque sus síntomas son diferentes y suelen atribuirlos a otras causas.
+        </div>
+      </div>
+      <div class="mito-item">
+        <div class="mito-header" onclick="toggleMito(this)">
+          <span class="mito-tag tag-mito">MITO</span>
+          <h3>Si no duele el pecho fuerte, no es un infarto</h3>
+          <span style="color:rgba(255,255,255,0.4); font-size:1.2rem;">+</span>
+        </div>
+        <div class="mito-body">
+          Hasta el 30% de los infartos son "silenciosos" — ocurren sin dolor intenso. En mujeres, diabéticos y personas mayores, los síntomas pueden ser leves, como cansancio, náuseas o simple malestar.
+        </div>
+      </div>
+      <div class="mito-item">
+        <div class="mito-header" onclick="toggleMito(this)">
+          <span class="mito-tag tag-mito">MITO</span>
+          <h3>Si llevo vida sana, no me puede dar un infarto</h3>
+          <span style="color:rgba(255,255,255,0.4); font-size:1.2rem;">+</span>
+        </div>
+        <div class="mito-body">
+          Un estilo de vida saludable reduce enormemente el riesgo, pero no lo elimina por completo. Los factores genéticos y hereditarios también juegan un papel. La prevención no garantiza protección total, pero sí mejora enormemente las probabilidades.
+        </div>
+      </div>
+      <div class="mito-item">
+        <div class="mito-header" onclick="toggleMito(this)">
+          <span class="mito-tag tag-mito">MITO</span>
+          <h3>Después de un infarto, la vida nunca será igual</h3>
+          <span style="color:rgba(255,255,255,0.4); font-size:1.2rem;">+</span>
+        </div>
+        <div class="mito-body">
+          Muchas personas que sobreviven a un infarto llevan una vida plena, activa y larga. Con tratamiento adecuado, cambios en el estilo de vida y seguimiento médico, es posible recuperar una buena calidad de vida.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>CardioInfo</strong> — Información educativa para la población general</p>
+  <p style="margin-top:0.5rem;">Este sitio tiene fines informativos únicamente y no sustituye la consulta con un profesional de la salud.<br>
+  Ante cualquier emergencia, llama al <strong>911</strong>.</p>
+  <p style="margin-top:1rem; opacity:0.5; font-size:0.75rem;">Basado en lineamientos de la Organización Mundial de la Salud y la Asociación Americana del Corazón</p>
+</footer>
+
+<script>
+  function toggleMito(header) {
+    const body = header.nextElementSibling;
+    const icon = header.querySelector('span:last-child');
+    body.classList.toggle('open');
+    icon.textContent = body.classList.contains('open') ? '−' : '+';
+  }
+
+  // Scroll animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.info-card, .symptom-item, .prev-card, .step').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
